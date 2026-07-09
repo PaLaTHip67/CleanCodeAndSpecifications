@@ -10,8 +10,18 @@ public class StringUtils {
      */
     public static int countVowels(String text) {
         // TODO: ถ้า text เป็น null ให้ throw IllegalArgumentException
+        if(text == null){
+            throw new IllegalArgumentException("Text is null");
+        }
+    
+        int countVowels = 0;
+        String vowels = "aeiou";
+        text = text.toLowerCase();
         // TODO: วนนับสระ a,e,i,o,u (พิมพ์เล็ก/ใหญ่) แล้ว return
+        for(int i = 0; i < text.length(); i++) 
+            for (int j = 0; j < vowels.length(); j++)
+                if(text.charAt(i)==vowels.charAt(j)) countVowels++;
         //       (ใช้ตัวแปร local เท่านั้น = pure function)
-        return 0;
+        return countVowels;
     }
 }

@@ -17,6 +17,13 @@ package lab;
 public class Specs {
 
     // TODO ข้อ 4: เขียน JavaDoc ให้เมธอดนี้
+    /**
+     * ค้นหาตำแหน่งดัชนี (Index) แรกที่พบค่ากุญแจที่กำหนดในอาร์เรย์ของจำนวนเต็ม
+     * @param arr อาร์เรย์ของจำนวนเต็มที่ต้องการหาข้อมูล , ต้องไม่เป็น null
+     * @param key ค่ากุญแจจำนวนเต็มที่ต้องการค้นหาตำแหน่งแรกในอาร์เรย์
+     * @return ตำแหน่งดัชนีแรกที่ตรวจพบต่ากุญแจนั้น (เริ่มจาก 0)
+     * @throws IllegalArgumentException ถ้าอาร์เรย์ arr เป็น null
+     */
     public static int firstIndexOf(int[] arr, int key) {
         if (arr == null) throw new IllegalArgumentException("arr must not be null");
         for (int i = 0; i < arr.length; i++)
@@ -26,9 +33,10 @@ public class Specs {
 
     // TODO ข้อ 5: เขียน JavaDoc ให้เมธอดนี้
     /**
-     * 
-     * @param radius
-     * @return
+     * คำนวณหาพื้นที่ของวงกลมตามรัศมีที่กำหนดให้
+     * @param radius รัศมีของวงกลมที่ใช้คำนวณ, ต้องมีค่ามากกว่าหรือเท่ากับ 0
+     * @return พื้นที่ของวงกลมที่คำนวณได้ในรูปแบบทศนิยม (double)
+     * @throws IllegalArgumentException ถ้ารัศมี radius น้อยกว่า 0
      */
     public static double circleArea(double radius) {
         if (radius < 0) throw new IllegalArgumentException("radius must be >= 0");
@@ -38,6 +46,11 @@ public class Specs {
     // TODO ข้อ 6: เขียน JavaDoc ให้เมธอดนี้
     //   (เมธอดนี้ตัดช่องว่างหน้า-หลัง แล้วแปลงเป็นตัวพิมพ์เล็ก;
     //    input null ให้คืน string ว่าง)
+    /**
+     * ปรับแต่งข้อความโดยการตัดช่องว่างส่วนหัวและส่วนท้ายออก พร้อมแปลงตัวอักษรทั้งหมดให้เป็นพิมพ์เล็ก
+     * @param s ข้อความดิบที่ต้องการนำมาจัดรูปแบบข้อมูล
+     * @return ข้อความที่ตัดช่องว่างและแปลงเป็นพิมพ์เล็กแล้ว หรือส่งกลับคืนค่าอักขระว่างเปล่า ("") ถ้าข้อความอินพุต (S) เป็น null
+     */
     public static String normalize(String s) {
         if (s == null) return "";
         return s.trim().toLowerCase();
