@@ -15,5 +15,10 @@ public class BankAccount {
         // TODO: amount <= 0  -> throw IllegalArgumentException  (input ภายนอก = exception)
         // TODO: assert amount <= balance                        (เงื่อนไขภายใน = assert)
         // TODO: balance ลดลงเท่ากับ amount
+        if(amount <= 0)
+            throw new IllegalArgumentException("amount is null");
+        assert amount <= balance;
+        balance -= amount;    
+        
     }
 }
